@@ -73,8 +73,12 @@ InnoDB体系架构
 
 锁兼容性
 
-![](http://ww2.sinaimg.cn/large/a295e8d7gw1f7732bsm1bj209403jq36.jpg)
-
+|  | X | IX  | S | IS |
+| :------------ | :------------ |:---------------|:-----|:-----|
+| X | n | n | n | n |
+| IX | n | y | n | y |
+| S | n | n | y | y |
+| IS | n | y | y | y |
 
 非一致性锁定读（默认）
 
@@ -123,8 +127,12 @@ InnoDB体系架构
 	* 原因：两个事务同时更新一条记录
 	* 解决：对读取记录加X锁
 
-
-![](http://ww4.sinaimg.cn/large/a295e8d7gw1f7756q7b3tj20bp04jwfb.jpg)
+| 隔离级别 | 脏读  | 不可重复读 | 幻读 |
+| :------------ |:---------------|:-----|:-----|
+| 读未提交（Read Uncommitted）| yes | yes | yes |
+| 读已提交（Read Committed）| no| no| yes |
+| 可重复读（Repeatable Read）| no | no | **no** |
+| 可串行化（Serializable）| no | no | no |
 
 > InnoDB在REPEATABLE READ下采用了Next-Key Locking算法避免幻读问题。
 
