@@ -11,7 +11,7 @@
     * 默认隔离级别REPEATABLE（使用next-key locking避免幻读）
     * 支持全文索引（1.2 +）
     * 支持MVCC
-    * B+树 聚集所有
+    * B+树 聚集索引
 * MyIASM（面向OLAP）
     * 不支持事务
     * 不支持外键
