@@ -38,6 +38,9 @@ InnoDB体系架构
 
 表
 ------
+
+![](http://ww4.sinaimg.cn/mw690/a295e8d7gw1f775y0t3kjj20m20diacx.jpg)
+
 * 索引组织表
     * InnoDB中，表都是根据主键顺序组织存放
 * 逻辑存储结构
